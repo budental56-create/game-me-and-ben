@@ -79,8 +79,87 @@ controller.up.onEvent(ControllerButtonEvent.Pressed, function () {
 })
 scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile6`, function (sprite, location) {
     game.showLongText("Oh! A burger dint mind if I do.", DialogLayout.Bottom)
+    hugh_jass.follow(burger, 40)
+    if (hugh_jass.overlapsWith(burger)) {
+        burger.unfollow()
+    }
     game.showLongText("Ew! whys their a key", DialogLayout.Bottom)
     game.showLongText("KEY FOUND! New Quest unlocked", DialogLayout.Bottom)
+    burger.setImage(img`
+        . . . . . . . . . . . . . . . . 
+        . . . . 4 4 4 4 4 . . . . . . . 
+        . . . . 4 5 5 5 4 . . . . . . . 
+        . . . . 4 5 f 5 4 . . . . . . . 
+        . . . . 4 5 5 5 4 . . . . . . . 
+        . . . . 4 4 5 4 4 . . . . . . . 
+        . . . . . 4 5 4 . . . . . . . . 
+        . . . . . 4 5 4 4 . . . . . . . 
+        . . . . . 4 5 5 4 . . . . . . . 
+        . . . . . 4 5 4 4 . . . . . . . 
+        . . . . . 4 5 5 4 . . . . . . . 
+        . . . . . 4 4 4 4 . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        `)
+    animation.runImageAnimation(
+    burger,
+    [img`
+        . . . . . . . . . . . . . . . . 
+        . . . . 4 4 4 4 4 . . . . . . . 
+        . . . . 4 5 5 5 4 . . . . . . . 
+        . . . . 4 5 f 5 4 . . . . . . . 
+        . . . . 4 5 5 5 4 . . . . . . . 
+        . . . . 4 4 5 4 4 . . . . . . . 
+        . . . . . 4 5 4 . . . . . . . . 
+        . . . . . 4 5 4 4 . . . . . . . 
+        . . . . . 4 5 5 4 . . . . . . . 
+        . . . . . 4 5 4 4 . . . . . . . 
+        . . . . . 4 5 5 4 . . . . . . . 
+        . . . . . 4 4 4 4 . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        `,img`
+        . . . . 4 4 4 4 4 . . . . . . . 
+        . . . . 4 5 5 5 4 . . . . . . . 
+        . . . . 4 5 f 5 4 . . . . . . . 
+        . . . . 4 5 5 5 4 . . . . . . . 
+        . . . . 4 4 5 4 4 . . . . . . . 
+        . . . . . 4 5 4 . . . . . . . . 
+        . . . . . 4 5 4 4 . . . . . . . 
+        . . . . . 4 5 5 4 . . . . . . . 
+        . . . . . 4 5 4 4 . . . . . . . 
+        . . . . . 4 5 5 4 . . . . . . . 
+        . . . . . 4 4 4 4 . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        `,img`
+        . . . . . . . . . . . . . . . . 
+        . . . . 4 4 4 4 4 . . . . . . . 
+        . . . . 4 5 5 5 4 . . . . . . . 
+        . . . . 4 5 f 5 4 . . . . . . . 
+        . . . . 4 5 5 5 4 . . . . . . . 
+        . . . . 4 4 5 4 4 . . . . . . . 
+        . . . . . 4 5 4 . . . . . . . . 
+        . . . . . 4 5 4 4 . . . . . . . 
+        . . . . . 4 5 5 4 . . . . . . . 
+        . . . . . 4 5 4 4 . . . . . . . 
+        . . . . . 4 5 5 4 . . . . . . . 
+        . . . . . 4 4 4 4 . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        `],
+    500,
+    false
+    )
     tiles.placeOnRandomTile(hugh_jass, assets.tile`myTile8`)
     if (controller.menu.isPressed()) {
         pause(200)
@@ -187,15 +266,18 @@ controller.B.onEvent(ControllerButtonEvent.Pressed, function () {
         1000,
         false
         )
-        info.changeCountdownBy(1)
+        if (info.countdown() <= 3) {
+            info.changeCountdownBy(1)
+        }
     }
 })
 scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile`, function (sprite, location) {
-    game.showLongText("HELP!!!", DialogLayout.Bottom)
-    game.showLongText("The Princess is kidnapped!", DialogLayout.Bottom)
-    game.showLongText("Help me and i'll give you something!", DialogLayout.Bottom)
-    game.showLongText("Anything!", DialogLayout.Bottom)
-    game.showLongText("Quest: Save the princess use the meun button to view the quest", DialogLayout.Bottom)
+    game.showLongText("HELP!!!", DialogLayout.Top)
+    game.showLongText("The Princess is kidnapped!", DialogLayout.Top)
+    game.showLongText("Help me and i'll give you something!", DialogLayout.Top)
+    game.showLongText("Anything!", DialogLayout.Top)
+    game.showLongText("Quest: Save the princess use the meun button to view the quest", DialogLayout.Top)
+    game.showLongText("Note: Go to get three key to save the priness", DialogLayout.Top)
     tiles.placeOnTile(hugh_jass, tiles.getTileLocation(51, 35))
     tiles.setWallAt(tiles.getTileLocation(5, 58), false)
     tiles.setWallAt(tiles.getTileLocation(6, 58), false)
@@ -1478,6 +1560,7 @@ game.showLongText("now you must awaken please take bum down", DialogLayout.Botto
 game.showLongText("Use \"W\" \"A\" \"S\" \"D\" or the joystick to move", DialogLayout.Bottom)
 game.showLongText("Use \"A\" \"Z \" or space to attack", DialogLayout.Bottom)
 game.showLongText("Use \"B\" or \"X\" to block", DialogLayout.Bottom)
+game.splash("Go to the castle")
 tiles.setCurrentTilemap(tilemap`level3`)
 AURA = sprites.create(img`
     . . . . . . . . . . b 5 b . . . 
