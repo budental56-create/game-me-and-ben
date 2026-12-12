@@ -1,5 +1,6 @@
 namespace SpriteKind {
     export const cutseane = SpriteKind.create()
+    export const minesprite = SpriteKind.create()
 }
 controller.up.onEvent(ControllerButtonEvent.Pressed, function () {
     animation.runImageAnimation(
@@ -165,6 +166,8 @@ scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile6`, function (sprite, l
         pause(200)
         game.showLongText("Quest: Go the Cansle cave.", DialogLayout.Bottom)
     }
+    tiles.setWallAt(tiles.getTileLocation(40, 2), false)
+    tiles.setWallAt(tiles.getTileLocation(41, 2), false)
 })
 scene.onOverlapTile(SpriteKind.Player, sprites.dungeon.purpleOuterNorth1, function (sprite, location) {
     tiles.setCurrentTilemap(tilemap`level5`)
@@ -554,10 +557,97 @@ controller.left.onEvent(ControllerButtonEvent.Pressed, function () {
     false
     )
 })
+scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile18`, function (sprite, location) {
+    tiles.setCurrentTilemap(tilemap`level3`)
+    tiles.placeOnTile(hugh_jass, tiles.getTileLocation(5, 57))
+    AURA = sprites.create(img`
+        . . . . . . . . . . b 5 b . . . 
+        . . . . . . . . . b 5 b . . . . 
+        . . . . . . b b b b b b . . . . 
+        . . . . . b b 5 5 5 5 5 b . . . 
+        . . . . b b 5 d 1 f 5 5 d f . . 
+        . . . . b 5 5 1 f f 5 d 4 c . . 
+        . . . . b 5 5 d f b d d 4 4 . . 
+        . b b b d 5 5 5 5 5 4 4 4 4 4 b 
+        b d d d b b d 5 5 4 4 4 4 4 b . 
+        b b d 5 5 5 b 5 5 5 5 5 5 b . . 
+        c d c 5 5 5 5 d 5 5 5 5 5 5 b . 
+        c b d c d 5 5 b 5 5 5 5 5 5 b . 
+        . c d d c c b d 5 5 5 5 5 d b . 
+        . . c b d d d d d 5 5 5 b b . . 
+        . . . c c c c c c c c b b . . . 
+        . . . . . . . . . . . . . . . . 
+        `, SpriteKind.Projectile)
+    sprites.destroy(KEY2)
+    sprites.destroy(miner)
+    pickaxe = 0
+    MINER_MAP = 0
+})
 info.onCountdownEnd(function () {
     info.changeLifeBy(-1)
     hugh_jass.setPosition(randint(0, 160), randint(0, 120))
     music.play(music.stringPlayable("B A G F E - E - ", 120), music.PlaybackMode.UntilDone)
+})
+scene.onOverlapTile(SpriteKind.Player, sprites.dungeon.purpleOuterSouth0, function (sprite, location) {
+    tiles.placeOnTile(hugh_jass, tiles.getTileLocation(3, 3))
+    scene.cameraFollowSprite(hugh_jass)
+    tiles.setCurrentTilemap(tilemap`level6`)
+    sprites.destroy(AURA)
+    miner = sprites.create(img`
+        . . . . f f f f . . . . 
+        . . f f e e e e f f . . 
+        . f f e e e e e e f f . 
+        f f f f 4 e e e f f f f 
+        f f f 4 4 4 e e f f f f 
+        f f f 4 4 4 4 e e f f f 
+        f 4 e 4 4 4 4 4 4 e 4 f 
+        f 4 4 f f 4 4 f f 4 4 f 
+        f e 4 d d d d d d 4 e f 
+        . f e d d b b d d e f . 
+        . f f e 4 4 4 4 e f f . 
+        e 4 f b 1 1 1 1 b f 4 e 
+        4 d f 1 1 1 1 1 1 f d 4 
+        4 4 f 6 6 6 6 6 6 f 4 4 
+        . . . f f f f f f . . . 
+        . . . f f . . f f . . . 
+        `, SpriteKind.minesprite)
+    tiles.placeOnTile(miner, tiles.getTileLocation(35, 8))
+    MINER_MAP += 1
+    KEY2 = sprites.create(img`
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . 6 6 6 6 6 . . . . . . 
+        . . . . . 6 8 8 8 6 . . . . . . 
+        . . . . . 6 8 f 8 6 . . . . . . 
+        . . . . . 6 8 8 8 6 . . . . . . 
+        . . . . . 6 6 8 6 6 . . . . . . 
+        . . . . . 6 6 8 6 . . . . . . . 
+        . . . . . . 6 8 6 6 . . . . . . 
+        . . . . . . 6 8 8 6 . . . . . . 
+        . . . . . . 6 8 6 6 6 . . . . . 
+        . . . . . . 6 8 8 8 6 . . . . . 
+        . . . . . . 6 6 6 6 6 . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        `, SpriteKind.Projectile)
+    tiles.placeOnTile(KEY2, tiles.getTileLocation(0, 16))
+})
+scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile21`, function (sprite, location) {
+    game.showLongText("Oh! a miner", DialogLayout.Bottom)
+    game.showLongText("Hey! uhh can I have a pickaxe!", DialogLayout.Bottom)
+    game.showLongText("Yes? Thank you", DialogLayout.Bottom)
+    game.showLongText("note: mine the blocks", DialogLayout.Bottom)
+    tiles.placeOnTile(hugh_jass, tiles.getTileLocation(35, 9))
+    pickaxe += 1
+})
+scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile16`, function (sprite, location) {
+    game.showLongText("A key! yes", DialogLayout.Bottom)
+    tiles.placeOnTile(hugh_jass, tiles.getTileLocation(4, 14))
+    if (controller.menu.isPressed()) {
+        pause(500)
+        game.showLongText("Quest:To the ocean of abyss.", DialogLayout.Bottom)
+    }
 })
 controller.right.onEvent(ControllerButtonEvent.Pressed, function () {
     animation.runImageAnimation(
@@ -722,11 +812,17 @@ controller.menu.onEvent(ControllerButtonEvent.Pressed, function () {
     game.showLongText("Quest: go save the princess", DialogLayout.Full)
     game.showLongText("Quest: Go to the forest of the abyss", DialogLayout.Full)
 })
+let miner: Sprite = null
+let KEY2: Sprite = null
 let burger: Sprite = null
 let enemeyhealth = 0
 let AURA: Sprite = null
 let MINION: Sprite = null
 let hugh_jass: Sprite = null
+let pickaxe = 0
+let MINER_MAP = 0
+MINER_MAP = 0
+pickaxe = 0
 hugh_jass = sprites.create(img`
     ........................
     .....ffff...............
@@ -1562,6 +1658,7 @@ game.showLongText("Use \"A\" \"Z \" or space to attack", DialogLayout.Bottom)
 game.showLongText("Use \"B\" or \"X\" to block", DialogLayout.Bottom)
 game.splash("Go to the castle")
 tiles.setCurrentTilemap(tilemap`level3`)
+tiles.placeOnTile(hugh_jass, tiles.getTileLocation(3, 6))
 AURA = sprites.create(img`
     . . . . . . . . . . b 5 b . . . 
     . . . . . . . . . b 5 b . . . . 
@@ -1615,6 +1712,9 @@ let king_Doo_Doo = sprites.create(img`
     . . c b b b c d 5 5 b c . . . . 
     `, SpriteKind.Projectile)
 tiles.placeOnTile(king_Doo_Doo, tiles.getTileLocation(56, 35))
+if (1 <= MINER_MAP && 1 <= pickaxe) {
+    tiles.setCurrentTilemap(tilemap`level6`)
+}
 forever(function () {
     music.play(music.stringPlayable("B A G A G F A C5 ", 120), music.PlaybackMode.UntilDone)
     music.play(music.stringPlayable("C5 A F D E F G E ", 120), music.PlaybackMode.UntilDone)
