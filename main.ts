@@ -1716,6 +1716,11 @@ if (1 <= MINER_MAP && 1 <= pickaxe) {
     tiles.setCurrentTilemap(tilemap`level6`)
 }
 forever(function () {
+    AURA.sayText("WELCOME PLS DEFEAT THE ENEMY ")
+    pause(5000)
+    AURA.sayText("DEFEAT 3 ENEMYS THEN GO TO THE CASTLE ")
+})
+forever(function () {
     music.play(music.stringPlayable("B A G A G F A C5 ", 120), music.PlaybackMode.UntilDone)
     music.play(music.stringPlayable("C5 A F D E F G E ", 120), music.PlaybackMode.UntilDone)
     music.play(music.stringPlayable("D - D F G - G E ", 120), music.PlaybackMode.UntilDone)
@@ -1725,9 +1730,4 @@ forever(function () {
     music.play(music.stringPlayable("E - E D C D - D ", 120), music.PlaybackMode.UntilDone)
     music.play(music.stringPlayable("D F A F D - C E ", 120), music.PlaybackMode.UntilDone)
     music.play(music.stringPlayable("C5 B A G F E D C ", 120), music.PlaybackMode.UntilDone)
-})
-forever(function () {
-    AURA.sayText("WELCOME PLS DEFEAT THE ENEMY ")
-    pause(5000)
-    AURA.sayText("DEFEAT 3 ENEMYS THEN GO TO THE CASTLE ")
 })
